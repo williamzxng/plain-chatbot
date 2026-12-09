@@ -8,3 +8,5 @@ next-env.d.ts
 *.pem
 *.key
 .local-chat/
+
+.pages-build.*/

@@ -16,7 +16,9 @@ import { fitHistory } from "./input-limits";
 import {beginAttempt, contextHistory, selectedAnswer, versions, type Turn} from "./attempt";
 import {renameSavedChat, readChat, prefix, initialChat, refreshChats, getChats, subscribeChats} from "./chat-store";
 
-export default function Chat({ initialModel }: { initialModel: Model }) {
+import {demoResponse} from "./demo-response";
+
+export default function Chat({ initialModel, demo = false }: { initialModel: Model; demo?: boolean }) {
   const [initial] = useState(initialChat);
   const boot = initial.chat;
   const [model, setModel] = useState<Model>(defaultModel(boot?.model ?? initialModel));
@@ -158,9 +160,10 @@ export default function Chat({ initialModel }: { initialModel: Model }) {
     let usage: Usage | undefined;
     const timeout = AbortSignal.timeout(120_000);
     try {
-      const response = await fetch("/api/chat", {
+      const signal = AbortSignal.any([timeout, controller.signal]);
+      const response = demo ? demoResponse(messages, excerpts.map(e => e.text), plan(instructions, [...fitted.messages, {role:"user",content:withRecall(question, excerpts)}], maxOutputTokens, rates[model].window).input, model, signal) : await fetch("/api/chat", {
         method: "POST",
-        signal: AbortSignal.any([timeout, controller.signal]),
+        signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages, excerpts, systemPrompt, model, maxOutputTokens, ...(sampling && { temperature, topP }) }),
       });
@@ -218,6 +221,7 @@ export default function Chat({ initialModel }: { initialModel: Model }) {
     <div className="studio-shell min-h-screen md:grid md:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="flex flex-col gap-4 border-b border-stone-200 bg-stone-100 p-4 md:sticky md:top-0 md:h-screen md:border-r">
         <p className="text-xl font-semibold tracking-tight text-stone-900">Plain Chatbot</p>
+        {demo && <p className="text-sm text-teal-800">Demo · simulated replies</p>}
         <button type="button" disabled={!id || pending} onClick={newChat}
           className="new-chat-button">
           + New chat
@@ -250,7 +254,7 @@ export default function Chat({ initialModel }: { initialModel: Model }) {
             <small>{((preview.input + maxOutputTokens) / rates[model].window * 100).toFixed(2)}% of context reserved</small>
           </div>
           <div className="usage-to-date">
-            <h2>This conversation</h2>
+            <h2>{demo ? "Simulated usage" : "This conversation"}</h2>
             <p><strong>{sum("total").toLocaleString()}</strong> tokens used</p>
             <small>Est. cost <span className="tabular-nums">USD ${records.reduce((n,u)=>n+cost(u),0).toFixed(6)}</span></small>
           </div>
@@ -351,6 +355,10 @@ export default function Chat({ initialModel }: { initialModel: Model }) {
         {pending && (turns.at(-1)?.reply ? "Receiving reply…" : "Sending message…")}
       </p>
       {pending && <button type="button" onClick={() => activeRequest.current?.abort()} className="text-teal-800 underline">Stop</button>}
+      {demo && <div className="mb-3 flex flex-wrap gap-2" aria-label="Example prompts">
+        {["My favourite colour is blue", "What is my favourite colour?", "Show me a JavaScript example"].map(example =>
+          <button key={example} disabled={pending} onClick={() => setDraft(example)} className="rounded-lg border border-stone-300 px-3 py-1 text-sm">{example}</button>)}
+      </div>}
       <form className="composer" onSubmit={event => { event.preventDefault(); void send(draft.trim()); }}>
         <label htmlFor="message" className="sr-only">Your message</label>
         <div className="flex items-center gap-2">

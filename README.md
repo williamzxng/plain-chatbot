@@ -17,7 +17,7 @@ A local-first chat app for learning how an LLM application works. Chat with an O
 3. The server reserves space for the reply, trims old turns if needed, then sends the instructions, conversation and model settings through the native OpenAI Responses API.
 4. As text arrives, the server streams it back to the interface. The browser saves the result and updates analytics using provider usage when available.
 
-The GitHub Pages edition is the project guide. To generate real replies, run the full app locally with your own API key. OpenAI API usage is billed to that key.
+The [interactive GitHub Pages demo](https://williamzxng.github.io/plain-chatbot/) runs entirely in your browser. Try the colour-memory and JavaScript examples. Replies are scripted, usage is estimated, and no API charges occur. Model and sampling controls illustrate the local app. Rebuild the static site with `sh scripts/build-demo.sh`. To generate real replies, run the full app locally with your own API key. OpenAI API usage is billed to that key.
 
 ## Configure and run
 
