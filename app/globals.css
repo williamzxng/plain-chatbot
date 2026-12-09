@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+.assistant-markdown { line-height: 1.65; overflow-wrap: anywhere; }
+.assistant-markdown > * + * { margin-top: .75rem; }
+.assistant-markdown :is(h1,h2,h3,h4,h5,h6) { font-weight: 650; line-height: 1.3; }
+.assistant-markdown h1 { font-size: 1.4rem; }
+.assistant-markdown h2 { font-size: 1.2rem; }
+.assistant-markdown ul { list-style: disc; padding-left: 1.5rem; }
+.assistant-markdown ol { list-style: decimal; padding-left: 1.5rem; }
+.assistant-markdown a { color: #115e59; text-decoration: underline; }
+.assistant-markdown blockquote { border-left: 3px solid #a8a29e; padding-left: 1rem; }
+.assistant-markdown :not(pre) > code { background: #f5f5f4; padding: .1em .3em; border-radius: .25rem; }
+.assistant-markdown pre { overflow-x: auto; white-space: pre; overflow-wrap: normal; background: #1c1917; color: #fafaf9; padding: .85rem 1rem; border-radius: .5rem; line-height: 1.5; }
+.assistant-markdown table { display: block; overflow-x: auto; border-collapse: collapse; }
+.assistant-markdown :is(th,td) { border: 1px solid #d6d3d1; padding: .3rem .6rem; }
+
+.assistant-markdown .hljs-keyword, .assistant-markdown .hljs-literal { color: #c4b5fd; }
+.assistant-markdown .hljs-string, .assistant-markdown .hljs-attr { color: #99f6e4; }
+.assistant-markdown .hljs-number, .assistant-markdown .hljs-title { color: #fde68a; }
+.assistant-markdown .hljs-comment { color: #a8a29e; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chat-row:not(:hover):not(:focus-within):not(:has(:popover-open)) .chat-more { opacity: 0; }
+}
+
+.chat-panel { border: 1px solid #d6d3d1; border-radius: .9rem; background: white; }
+.chat-panel > summary { list-style: none; display: flex; align-items: center; gap: .65rem; padding: 1rem; cursor: pointer; font-weight: 600; border-radius: inherit; }
+.chat-panel > summary::-webkit-details-marker { display: none; }
+.chat-panel > summary::after { content: ""; width: .5rem; height: .5rem; border: solid #57534e; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.chat-panel[open] > summary::after { transform: rotate(225deg); }
+.chat-panel > summary:hover { background: #fafaf9; }
+.chat-panel > summary small { margin-left: auto; }
+.chat-panel small { display: block; color: #57534e; font-size: .78rem; font-weight: 400; line-height: 1.5; }
+.panel-body { border-top: 1px solid #e7e5e4; padding: 1rem; display: grid; gap: 1rem; font-size: .9rem; }
+.panel-field { display: grid; align-content: start; gap: .4rem; font-weight: 500; }
+.panel-field output { float: right; color: #115e59; font-variant-numeric: tabular-nums; }
+.panel-field select, .panel-body textarea { width: 100%; padding: .55rem .65rem; border-radius: .5rem; border: 1px solid #a8a29e; background: white; }
+.panel-body textarea { margin: .4rem 0 .15rem; }
+.panel-field input { width: 100%; accent-color: #115e59; }
+.panel-inset { background: #fafaf9; border-radius: .6rem; padding: .65rem .85rem; }
+.panel-inset summary { cursor: pointer; font-weight: 500; }
+.panel-inset[open] summary { margin-bottom: .5rem; }
+.usage-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: .6rem; }
+.usage-grid div { background: #eff7f5; border-radius: .6rem; padding: .75rem; }
+.usage-grid dt { font-size: .75rem; color: #345954; }
+.usage-grid dd { font-weight: 400; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+
+.pinned-controls {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  gap: .35rem;
+  margin-top: 1rem;
+  padding-block: .4rem;
+  background: #fafaf9;
+}
+.pinned-controls .chat-panel > summary { padding: .65rem .85rem; }
+.pinned-controls .panel-body { max-height: 43dvh; overflow-y: auto; }
+@media (max-width: 480px) {
+  .pinned-controls .chat-panel > summary { font-size: .875rem; }
+  .pinned-controls .panel-body { max-height: 40dvh; }
+}
+
+:root {
+  --paper: #fafaf9;
+  --ink: #1c1917;
+  --accent: #115e59;
+  --rule: #d6d3d1;
+}
+body { background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; }
+.studio-shell :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.studio-shell :is(button,summary):not(:disabled) { cursor: pointer; }
+.studio-shell aside { background: #f5f5f4; border-color: var(--rule); padding: 1.35rem 1rem; }
+.new-chat-button { border-radius: .55rem; padding: .7rem 1rem; background: var(--accent); color: white; text-align: left; font-size: .9rem; font-weight: 600; }
+.new-chat-button:hover { background: #134e4a; }
+.studio-shell aside input[type=search] { background: transparent; border-color: #d6d3d1; }
+.chat-row:has([aria-current=page]) { background: #ccfbf1; color: #042f2e; }
+.chat-row [popover] { color: var(--ink); }
+.chat-workspace { max-width: 52rem; padding: clamp(2rem,6vw,5rem) clamp(1.15rem,4.5vw,3rem) 3.5rem; }
+.conversation-title { font-size: clamp(2rem,4.5vw,3.75rem); line-height: 1.02; letter-spacing: -.065em; font-weight: 580; text-wrap: balance; overflow-wrap: anywhere; }
+.pinned-controls { background: var(--paper); margin-top: 1.4rem; }
+.chat-panel { border-color: var(--rule); border-radius: .7rem; }
+.chat-panel > summary { font-size: .92rem; }
+.chat-panel > summary small, .panel-field output { font-family: ui-monospace, monospace; letter-spacing: -.035em; }
+.chat-panel > summary small { color: #57534e; }
+.pinned-controls .chat-panel > summary { padding: .83rem 1rem; }
+.panel-inset { background: #fafaf9; }
+.studio-shell :is([type=range],[type=checkbox],progress) { accent-color: var(--accent); }
+.studio-shell .text-teal-800 { color: var(--accent); }
+.transcript { margin: 1.5rem 0; }
+.transcript:empty { margin: .8rem 0; }
+.conversation-turn { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.conversation-turn:first-child { padding-top: 0; }
+.user-message { background: #e2e9e3; border-radius: .75rem; padding: .85rem 1rem; margin-left: auto; width: fit-content; max-width: 92%; }
+.assistant-message { margin: 1.25rem 0 .55rem; }
+.reply-action { font-size: .78rem; color: #57534e; text-decoration: underline; text-underline-offset: .2em; }
+.composer { border: 1px solid #d6d3d1; border-radius: .85rem; padding: .45rem; background: white; box-shadow: 0 2px 5px #1c191708; }
+.composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px #115e5913; }
+.composer input { border: 0; background: transparent; padding: .65rem; }
+.composer input:focus-visible { outline: none; }
+.composer button { align-self: stretch; background: var(--accent); font-weight: 600; font-size: .9rem; }
+.composer button:disabled { background: #e7e5e4; color: #57534e; opacity: 1; }
+@media (max-width: 767px) {
+  .studio-shell aside { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; padding: .85rem 1.15rem; gap: .65rem; }
+  .studio-shell aside > :is(input,nav) { grid-column: 1 / -1; }
+  .studio-shell aside nav { max-height: 7rem; }
+  .new-chat-button { padding: .55rem .85rem; }
+}
+
+.usage-card { background: white; border: 1px solid var(--rule); border-radius: .7rem; overflow: hidden; }
+.usage-overview { display: grid; grid-template-columns: 1fr 1fr; background: #f6faf9; }
+.usage-overview > div { min-width: 0; padding: .65rem .9rem; }
+.usage-to-date { border-left: 1px solid #dce6e2; }
+.usage-overview h2 { font-size: .8rem; font-weight: 600; }
+.usage-overview p { color: #57534e; font-size: .8rem; }
+.usage-overview strong { font-weight: 500; font-size: 1.15rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.usage-overview small { display: block; color: #57534e; font-size: .72rem; }
+.usage-to-date small { margin-top: .3rem; }
+.context-preview progress { display: block; appearance: none; width: 100%; height: .35rem; margin: .4rem 0; overflow: hidden; border: 0; border-radius: 1rem; background: #cbdcd7; }
+.context-preview progress::-webkit-progress-bar { background: #cbdcd7; }
+.context-preview progress::-webkit-progress-value { background: var(--accent); }
+.context-preview progress::-moz-progress-bar { background: var(--accent); }
+
+.request-details { border-top: 1px solid #dce6e2; padding: .3rem .9rem; }
+.request-details summary { cursor: pointer; font-size: .78rem; color: #57534e; }
+.request-list { max-height: 25dvh; overflow-y: auto; padding-block: .5rem; font-size: .85rem; }
+.request-list > p { margin-bottom: .3rem; }

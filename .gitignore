@@ -1,0 +1,10 @@
+.env*
+!.env.example
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+*.pem
+*.key
+.local-chat/
